@@ -152,6 +152,34 @@ module bunty_amm::zap {
         math::mul_div(total_amount, reserve_out, total_reserves)
     }
 
+    // ======== CLI Helper Functions ========
+
+    /// CLI-friendly wrapper: Zap in with Token A and update NFT
+    public fun zap_in_token_a_with_nft<TokenA, TokenB>(
+        pool: &mut LiquidityPool<TokenA, TokenB>,
+        nft: &mut bunty_amm::lp_position_nft::LPPositionNFT,
+        token_a: Coin<TokenA>,
+        min_lp_tokens: u64,
+        clock: &Clock,
+        ctx: &mut TxContext
+    ) {
+        let lp_tokens = zap_in_token_a(pool, token_a, min_lp_tokens, clock, ctx);
+        bunty_amm::lp_position_nft::increase_position(nft, lp_tokens);
+    }
+
+    /// CLI-friendly wrapper: Zap in with Token B and update NFT
+    public fun zap_in_token_b_with_nft<TokenA, TokenB>(
+        pool: &mut LiquidityPool<TokenA, TokenB>,
+        nft: &mut bunty_amm::lp_position_nft::LPPositionNFT,
+        token_b: Coin<TokenB>,
+        min_lp_tokens: u64,
+        clock: &Clock,
+        ctx: &mut TxContext
+    ) {
+        let lp_tokens = zap_in_token_b(pool, token_b, min_lp_tokens, clock, ctx);
+        bunty_amm::lp_position_nft::increase_position(nft, lp_tokens);
+    }
+
     // ======== View Functions ========
 
     /// Preview zap operation (how many LP tokens you'll get)

@@ -31,6 +31,7 @@ module bunty_amm::liquidity_pool {
 
     use bunty_amm::math;
     use bunty_amm::events;
+    use bunty_amm::lp_position_nft;
 
     // ======== Constants ========
 
@@ -351,6 +352,30 @@ module bunty_amm::liquidity_pool {
         output_coin
     }
 
+    /// CLI-friendly wrapper: Swap A to B and transfer output to sender
+    public fun swap_a_to_b_and_transfer<TokenA, TokenB>(
+        pool: &mut LiquidityPool<TokenA, TokenB>,
+        token_a_in: Coin<TokenA>,
+        min_token_b_out: u64,
+        clock: &Clock,
+        ctx: &mut TxContext
+    ) {
+        let output = swap_a_to_b(pool, token_a_in, min_token_b_out, clock, ctx);
+        transfer::public_transfer(output, tx_context::sender(ctx));
+    }
+
+    /// CLI-friendly wrapper: Swap B to A and transfer output to sender
+    public fun swap_b_to_a_and_transfer<TokenA, TokenB>(
+        pool: &mut LiquidityPool<TokenA, TokenB>,
+        token_b_in: Coin<TokenB>,
+        min_token_a_out: u64,
+        clock: &Clock,
+        ctx: &mut TxContext
+    ) {
+        let output = swap_b_to_a(pool, token_b_in, min_token_a_out, clock, ctx);
+        transfer::public_transfer(output, tx_context::sender(ctx));
+    }
+
     // ======== Liquidity Functions ========
 
     /// Add liquidity to the pool
@@ -489,6 +514,22 @@ module bunty_amm::liquidity_pool {
         let coin_b = coin::from_balance(balance_b, ctx);
 
         (coin_a, coin_b)
+    }
+
+    /// CLI-friendly wrapper: Remove liquidity, update NFT, transfer output to sender
+    public fun remove_liquidity_and_transfer<TokenA, TokenB>(
+        pool: &mut LiquidityPool<TokenA, TokenB>,
+        nft: &mut lp_position_nft::LPPositionNFT,
+        lp_tokens: u64,
+        min_token_a: u64,
+        min_token_b: u64,
+        clock: &Clock,
+        ctx: &mut TxContext
+    ) {
+        let (coin_a, coin_b) = remove_liquidity(pool, lp_tokens, min_token_a, min_token_b, clock, ctx);
+        lp_position_nft::decrease_position(nft, lp_tokens);
+        transfer::public_transfer(coin_a, tx_context::sender(ctx));
+        transfer::public_transfer(coin_b, tx_context::sender(ctx));
     }
 
     // ======== View Functions (Read-Only) ========

@@ -341,6 +341,20 @@ module bunty_amm::fee_distributor {
         // Loop through all positions and claim fees
     }
 
+    // ======== CLI Helper Functions ========
+
+    /// CLI-friendly wrapper: Claim fees and transfer both output coins to sender
+    public fun claim_fees_and_transfer<TokenA, TokenB>(
+        pool: &mut LiquidityPool<TokenA, TokenB>,
+        nft: &mut LPPositionNFT,
+        clock: &Clock,
+        ctx: &mut TxContext
+    ) {
+        let (coin_a, coin_b) = claim_fees(pool, nft, clock, ctx);
+        transfer::public_transfer(coin_a, tx_context::sender(ctx));
+        transfer::public_transfer(coin_b, tx_context::sender(ctx));
+    }
+
     // ======== Tests ========
 
     #[test]

@@ -21,7 +21,7 @@ dependencies = [
 ]
 
 [move.toolchain-version]
-compiler-version = "1.59.1"
+compiler-version = "1.61.2"
 edition = "2024.beta"
 flavor = "sui"
 
@@ -29,6 +29,6 @@ flavor = "sui"
 
 [env.testnet]
 chain-id = "4c78adac"
-original-published-id = "0xf1814ccc6a31e423a43f16e1310222bff337d8b91d99fb562da57847cd4b0220"
-latest-published-id = "0xf1814ccc6a31e423a43f16e1310222bff337d8b91d99fb562da57847cd4b0220"
+original-published-id = "0xa1135dd2975cc3a00ef7e493918bb1fb3acea0e124ba372a23a575c167d8ab1d"
+latest-published-id = "0xa1135dd2975cc3a00ef7e493918bb1fb3acea0e124ba372a23a575c167d8ab1d"
 published-version = "1"

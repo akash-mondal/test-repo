@@ -237,6 +237,27 @@ module bunty_amm::pool_factory {
         nft
     }
 
+    /// CLI-friendly wrapper: Create pool and automatically transfer NFT to sender
+    /// This makes testing from command line much easier!
+    public fun create_pool_and_transfer<TokenA, TokenB>(
+        factory: &mut PoolFactory,
+        token_a: Coin<TokenA>,
+        token_b: Coin<TokenB>,
+        fee_tier: u64,
+        clock: &Clock,
+        ctx: &mut TxContext
+    ) {
+        let nft = create_pool<TokenA, TokenB>(
+            factory,
+            token_a,
+            token_b,
+            fee_tier,
+            clock,
+            ctx
+        );
+        transfer::public_transfer(nft, tx_context::sender(ctx));
+    }
+
     // ======== Admin Functions ========
 
     /// Update protocol fee settings (admin only)

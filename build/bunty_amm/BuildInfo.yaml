@@ -5,7 +5,7 @@ compiled_package_info:
     bunty_amm: "0000000000000000000000000000000000000000000000000000000000000000"
     std: "0000000000000000000000000000000000000000000000000000000000000001"
     sui: "0000000000000000000000000000000000000000000000000000000000000002"
-  source_digest: FDD2E485654BAFF59282EFBB61FD39DA254003C6317C68943F8A82289FDA1F99
+  source_digest: F60AC9D69EEFE00C6A138BFD1222ED6A2B6F10DE777C9F45C7E83712C181E963
   build_flags:
     dev_mode: false
     test_mode: false
@@ -33,7 +33,7 @@ compiled_package_info:
           kind:
             Git:
               git_url: "https://github.com/MystenLabs/sui.git"
-              git_rev: 494fa6ede17f366f1cd850f01ccb9f42dc75c470
+              git_rev: c1f1ae650fb9f9248b39a569400b4420820868db
               subdir: crates/sui-framework/packages/bridge
           subst: ~
           digest: ~
@@ -43,7 +43,7 @@ compiled_package_info:
           kind:
             Git:
               git_url: "https://github.com/MystenLabs/sui.git"
-              git_rev: 494fa6ede17f366f1cd850f01ccb9f42dc75c470
+              git_rev: c1f1ae650fb9f9248b39a569400b4420820868db
               subdir: crates/sui-framework/packages/move-stdlib
           subst: ~
           digest: ~
@@ -53,7 +53,7 @@ compiled_package_info:
           kind:
             Git:
               git_url: "https://github.com/MystenLabs/sui.git"
-              git_rev: 494fa6ede17f366f1cd850f01ccb9f42dc75c470
+              git_rev: c1f1ae650fb9f9248b39a569400b4420820868db
               subdir: crates/sui-framework/packages/sui-framework
           subst: ~
           digest: ~
@@ -63,7 +63,7 @@ compiled_package_info:
           kind:
             Git:
               git_url: "https://github.com/MystenLabs/sui.git"
-              git_rev: 494fa6ede17f366f1cd850f01ccb9f42dc75c470
+              git_rev: c1f1ae650fb9f9248b39a569400b4420820868db
               subdir: crates/sui-framework/packages/sui-system
           subst: ~
           digest: ~

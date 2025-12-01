@@ -356,6 +356,21 @@ module bunty_amm::router {
         true
     }
 
+    // ======== CLI Helper Functions ========
+
+    /// CLI-friendly wrapper: Two-hop swap and transfer output to sender
+    public fun swap_two_hop_and_transfer<TokenA, TokenB, TokenC>(
+        pool_ab: &mut LiquidityPool<TokenA, TokenB>,
+        pool_bc: &mut LiquidityPool<TokenB, TokenC>,
+        token_a_in: Coin<TokenA>,
+        min_token_c_out: u64,
+        clock: &Clock,
+        ctx: &mut TxContext
+    ) {
+        let output = swap_two_hop(pool_ab, pool_bc, token_a_in, min_token_c_out, clock, ctx);
+        transfer::public_transfer(output, tx_context::sender(ctx));
+    }
+
     // ======== Tests ========
 
     #[test_only]

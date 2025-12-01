@@ -330,6 +330,45 @@ module bunty_amm::stable_swap_pool {
         (blended_output as u64)
     }
 
+    // ======== CLI Helper Functions ========
+
+    /// CLI-friendly wrapper: Create pool and share it
+    public fun create_pool_and_share<TokenA, TokenB>(
+        token_a: Coin<TokenA>,
+        token_b: Coin<TokenB>,
+        amplification: u64,
+        fee_bps: u64,
+        ctx: &mut TxContext
+    ): u64 {
+        let (pool, lp_tokens) = create_pool(token_a, token_b, amplification, fee_bps, ctx);
+        transfer::share_object(pool);
+        lp_tokens
+    }
+
+    /// CLI-friendly wrapper: Swap A→B and transfer output to sender
+    public fun swap_a_to_b_and_transfer<TokenA, TokenB>(
+        pool: &mut StableSwapPool<TokenA, TokenB>,
+        token_a_in: Coin<TokenA>,
+        min_token_b_out: u64,
+        clock: &Clock,
+        ctx: &mut TxContext
+    ) {
+        let output = swap_a_to_b(pool, token_a_in, min_token_b_out, clock, ctx);
+        transfer::public_transfer(output, tx_context::sender(ctx));
+    }
+
+    /// CLI-friendly wrapper: Swap B→A and transfer output to sender
+    public fun swap_b_to_a_and_transfer<TokenA, TokenB>(
+        pool: &mut StableSwapPool<TokenA, TokenB>,
+        token_b_in: Coin<TokenB>,
+        min_token_a_out: u64,
+        clock: &Clock,
+        ctx: &mut TxContext
+    ) {
+        let output = swap_b_to_a(pool, token_b_in, min_token_a_out, clock, ctx);
+        transfer::public_transfer(output, tx_context::sender(ctx));
+    }
+
     // ======== View Functions ========
 
     /// Get pool reserves
