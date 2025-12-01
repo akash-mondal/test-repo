@@ -1,0 +1,15 @@
+[package]
+name = "bunty_amm"
+version = "1.0.0"
+edition = "2024.beta"
+
+[dependencies]
+Sui = { git = "https://github.com/MystenLabs/sui.git", subdir = "crates/sui-framework/packages/sui-framework", rev = "framework/testnet" }
+
+[addresses]
+# This will be replaced with the actual deployed address after publishing
+bunty_amm = "0x0"
+
+[dev-dependencies]
+
+[dev-addresses]
